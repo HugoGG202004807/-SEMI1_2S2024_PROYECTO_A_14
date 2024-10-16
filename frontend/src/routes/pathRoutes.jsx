@@ -12,6 +12,7 @@ import EditAlbums from '../views/EditAlbums';
 import UploadImage from '../views/UploadImage';
 import ExtractText from '../views/ExtractText';
 import AlbumGallery from '../views/AlbumGallery';
+import Pokedex from '../views/Pokedex';
 
 const RoutesPath = () => {
 	return (
@@ -24,6 +25,9 @@ const RoutesPath = () => {
 				<Route path="/editarPerfil" element={<EditUserInfo />} />
 				<Route path="/reconocimientoFacial" element={<FacialRecognition />} />
 				<Route path="/eliminarCuenta" element={<AccountDeletion />} />
+				<Route path="/pokedex" element={<Pokedex />} />
+
+
 				<Route path="/editarAlbum" element={<EditAlbums />} />
 				<Route path="/subirImagen" element={<UploadImage />} />
 				<Route path="/extraerTexto" element={<ExtractText />} />
