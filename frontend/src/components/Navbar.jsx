@@ -41,7 +41,7 @@ function Navbar({ selected }) {
                     </div>
                     <span>Configuraciones</span>
                 </li>
-                <li className={active === "salir" ? "active" : ""} onClick={() => handleNavClick("salir", "/logout")}>
+                <li className={active === "salir" ? "active" : ""} onClick={() => handleNavClick("salir", "/")}>
                     <RiLogoutBoxRFill size={50} color="Black" />
                     <span>Cerrar Sesion</span>
                 </li>
