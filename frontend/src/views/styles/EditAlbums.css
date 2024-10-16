@@ -1,0 +1,96 @@
+/* Contenedor principal */
+.edit-albums-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+  }
+  
+  /* Título principal */
+  .edit-albums-container h1 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+  }
+  
+  /* Caja principal */
+  .edit-albums-box {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 30px;
+    width: 600px;
+    background-color: #fff;
+    text-align: left;
+  }
+  
+  /* Sección del título de la caja */
+  .header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  /* Título dentro de la caja */
+  .edit-albums-box h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  
+  /* Botón de regresar */
+  .back-btn {
+    background-color: #ccc;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .back-btn:hover {
+    background-color: #bbb;
+  }
+  
+  /* Sección de creación de álbum */
+  .create-section, .delete-section, .modify-section {
+    margin-bottom: 20px;
+  }
+  
+  /* Input de nombre del álbum */
+  .album-input {
+    padding: 10px;
+    width: 95%; 
+    margin-right: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  /* Select de álbum */
+  .album-select {
+    padding: 10px;
+    width: 200px;
+    margin-right: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  /* Botón de acción */
+  .action-btn {
+    background-color: #025834;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .action-btn:hover {
+    background-color: #ca374b;
+  }
+  
+  /* Líneas divisorias */
+  hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 20px 0;
+  }
+  

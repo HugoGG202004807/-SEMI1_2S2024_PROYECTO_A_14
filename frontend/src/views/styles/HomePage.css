@@ -1,0 +1,74 @@
+.custom-background-home {
+  background-image: url("https://c4.wallpaperflare.com/wallpaper/699/949/143/landscape-pixel-art-pokemon-wallpaper-preview.jpg");
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.container {
+  width: 110%;
+  margin: 0 auto;
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 40%; /* Ocupa el 40% del ancho total */
+}
+
+img.profile-image {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.user-info {
+  text-align: left;
+  margin-bottom: 50px;
+  border-radius: 50%;
+}
+
+.buttons-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 40%; /* Ocupa el 40% del ancho total */
+  text-align: right; /* Alinea los botones a la derecha */
+}
+
+button {
+  width: 200px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  align-self: flex-end; /* Alinea los botones a la derecha */
+}
+
+button:hover {
+  background-color: #ddd;
+}
+
+h1{
+  margin-bottom: 20px;
+  color: rgb(0, 0, 0);
+  background-color: rgb(255, 251, 0);
+  font-style: italic;
+}
+p, strong{
+  margin-bottom: 20px;
+  color: rgb(11, 169, 231);
+  background-color: rgb(255, 255, 255);
+  font-style: italic;
+}
