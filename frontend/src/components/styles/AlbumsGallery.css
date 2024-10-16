@@ -1,0 +1,38 @@
+.albums-gallery {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.album-section {
+  margin-bottom: 30px;
+}
+
+.album-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.album-item {
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 5px;
+  transition: transform 0.3s ease;
+}
+
+.album-item:hover {
+  transform: scale(1.05);
+}
+
+.album-item img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.album-item p {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.9em;
+}

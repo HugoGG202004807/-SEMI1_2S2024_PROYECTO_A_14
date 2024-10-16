@@ -1,0 +1,138 @@
+/* Contenedor principal */
+.upload-image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+  }
+  
+  /* Título principal */
+  .upload-image-container h1 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+  }
+  
+  /* Caja principal */
+  .upload-image-box {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 30px;
+    width: 700px;
+    background-color: #fff;
+    text-align: left;
+  }
+  
+  /* Título dentro de la caja */
+  .upload-image-box h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  
+  /* Contenedor del contenido */
+  .content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  
+  /* Sección de la imagen */
+  .image-section {
+    width: 40%;
+    text-align: center;
+  }
+  
+  /* Imagen de vista previa */
+  .image-preview {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 20px;
+  }
+  
+  .preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .placeholder-image {
+    width: 100%;
+    height: 100%;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  /* Botón de seleccionar imagen */
+  .select-btn {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .select-btn:hover {
+    background-color: #ddd;
+  }
+  
+  .select-btn input {
+    display: none;
+  }
+  
+  /* Sección de los detalles de la imagen */
+  .details-section {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Campos de entrada */
+  .input-field {
+    padding: 10px;
+    margin-bottom: 10px;
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  /* Select de álbum */
+  .album-select {
+    padding: 10px;
+    margin-bottom: 10px;
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  /* Botones */
+  .upload-btn {
+    background-color: #129c91;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  
+  .upload-btn:hover {
+    background-color: #49bace;
+  }
+  
+  .cancel-btn {
+    background-color: #e22081;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .cancel-btn:hover {
+    background-color: #df4141;
+  }
+  

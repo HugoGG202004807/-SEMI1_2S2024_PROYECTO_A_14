@@ -1,0 +1,63 @@
+* {
+  box-sizing: border-box;
+}
+
+.custom-background-register {
+  background-image: url("https://preview.redd.it/i-made-a-pokemon-koi-pond-wallpaper-3840-x-2160-v0-g7bsmlohztva1.png?width=1080&crop=smart&auto=webp&s=4708b974516cb565439aa945cae94ec60df624fc");
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.register-container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.logo-placeholder {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+}
+
+input {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ccc; /* Borde gris */
+  border-radius: 5px; /* Bordes redondeados */
+}
+
+button.continue-btn {
+  background-color: #34b649; /* Color del botón */
+  color: white; /* Color del texto del botón */
+  padding: 10px;
+  border: none;
+  border-radius: 5px; /* Bordes redondeados */
+  cursor: pointer; /* Cambia el cursor al pasar por encima */
+}
+
+button.continue-btn:hover {
+  background-color: #28a745; /* Color del botón al pasar el mouse */
+}
+
+footer {
+  margin-top: 20px;
+  text-align: center; /* Centra el texto */
+  font-size: 0.8em; /* Texto más pequeño */
+  color: #777; /* Color gris */
+}
+
+.custom-p {
+  font-size: 14px;
+  color: #000000;
+}

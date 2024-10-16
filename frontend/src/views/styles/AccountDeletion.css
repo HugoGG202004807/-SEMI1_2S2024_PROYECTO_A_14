@@ -1,0 +1,82 @@
+/* Contenedor principal */
+.account-deletion-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+  }
+  
+  /* Título principal */
+  .account-deletion-container h1 {
+    margin-bottom: 30px;
+    font-size: 2rem;
+  }
+  
+  /* Caja de eliminación de la cuenta */
+  .account-deletion-box {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    background-color: #fff;
+    text-align: center;
+  }
+  
+  /* Título dentro de la caja */
+  .account-deletion-box h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+  }
+  
+  /* Párrafo explicativo */
+  .account-deletion-box p {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  
+  /* Campo de contraseña */
+  .password-input {
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  /* Botón de eliminar cuenta */
+  .delete-btn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .delete-btn:hover {
+    background-color: #d32f2f;
+  }
+  
+  /* Botón de regresar */
+  .back-btn {
+    background-color: #ccc;
+    color: black;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .back-btn:hover {
+    background-color: #bbb;
+  }
+  

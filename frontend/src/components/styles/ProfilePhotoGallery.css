@@ -1,0 +1,22 @@
+.profile-photo-gallery {
+    margin-bottom: 40px;
+  }
+  
+  .album-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .album-item img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  p {
+    margin-top: 0;
+    color: brown;
+  }

@@ -1,0 +1,136 @@
+/* Contenedor principal */
+.extract-text-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+  }
+  
+  /* Título de la aplicación */
+  h1 {
+    margin-bottom: 20px;
+  }
+  
+  /* Caja principal */
+  .extract-text-box {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    width: 700px;
+    background-color: #f9f9f9;
+    position: relative;
+    text-align: center;
+  }
+  
+  /* Título centrado */
+  .title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+  }
+  
+  /* Botón de regresar */
+  .back-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 5px 15px;           /* Asegura un tamaño adecuado */
+    background-color: #f2f2f2;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: inline-block;       /* Evita que el botón se estire */
+    width: auto;                 /* Asegura que el ancho sea ajustado al contenido */
+  }
+  
+  .back-btn:hover {
+    background-color: #ddd;
+  }
+  
+  /* Contenido del formulario de extracción de texto */
+  .content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+  }
+  
+  /* Sección de la imagen */
+  .image-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Placeholder de la imagen seleccionada */
+  .image-placeholder {
+    width: 250px;
+    height: 150px;
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  
+  .image-preview {
+    width: 80px;
+    height: 80px;
+    opacity: 0.5;
+  }
+  
+  /* Botón para seleccionar imagen */
+  .select-image-btn {
+    background-color: #a72a81;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .select-image-btn:hover {
+    background-color: #cf3b9e;
+  }
+  
+  /* Sección del texto extraído */
+  .text-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .text-section label {
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+  
+  textarea {
+    width: 300px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    resize: none;
+    margin-bottom: 15px;
+  }
+  
+  /* Botón para extraer texto */
+  .extract-text-btn {
+    background-color: #08606b;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .extract-text-btn:hover {
+    background-color: #23727c;
+  }
+  
