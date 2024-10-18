@@ -1,22 +1,45 @@
 import requests
 import mysql.connector
 import time
+import os
 
 # Configuración de conexión a la base de datos MySQL
 db_config = {
-    'user': 'tu_usuario',
-    'password': 'tu_contraseña',
+    'user': 'root',
+    'password': '1234',
     'host': 'localhost',
-    'database': 'pokemon_db'
+    'database': 'card_db',
+     'port': 3306
 }
 
 # Configuración de la API
 API_KEY = "27044c4e-0023-4967-bcf5-2c22beb7751b"  # Reemplaza con tu API Key
 URL = "https://api.pokemontcg.io/v2/cards"
 
+# Crear carpeta 'uploads' si no existe
+if not os.path.exists('uploads'):
+    os.makedirs('uploads')
+
 # Conectar a la base de datos
 conn = mysql.connector.connect(**db_config)
 cursor = conn.cursor()
+
+# Función para descargar la imagen
+def descargar_imagen(url, card_id, image_type):
+    try:
+        response = requests.get(url)
+        if response.status_code == 200:
+            # Guardar la imagen en la carpeta 'uploads'
+            image_path = f'uploads/{card_id}_{image_type}.jpg'  # Cambiar extensión si es necesario
+            with open(image_path, 'wb') as f:
+                f.write(response.content)
+            return image_path
+        else:
+            print(f"Error al descargar la imagen {url}: {response.status_code}")
+            return None
+    except Exception as e:
+        print(f"Excepción al descargar la imagen {url}: {e}")
+        return None
 
 # Función para insertar una carta en la base de datos MySQL
 def insertar_carta(carta):
@@ -75,12 +98,14 @@ def insertar_carta(carta):
                 resistencia["value"]
             ))
 
-        # Insertar las URLs de las imágenes en 'card_images'
+        # Descargar las imágenes y almacenar la ruta en 'card_images'
         for tipo_imagen, url in carta["images"].items():
-            cursor.execute("""
-            INSERT INTO card_images (card_id, image_type, url) 
-            VALUES (%s, %s, %s)
-            """, (carta["id"], tipo_imagen, url))
+            image_path = descargar_imagen(url, carta["id"], tipo_imagen)
+            if image_path:
+                cursor.execute("""
+                INSERT INTO card_images (card_id, image_type, url) 
+                VALUES (%s, %s, %s)
+                """, (carta["id"], tipo_imagen, image_path))
 
         # Insertar precios en 'prices'
         if "prices" in carta.get("tcgplayer", {}):
