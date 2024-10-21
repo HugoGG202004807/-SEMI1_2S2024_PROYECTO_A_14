@@ -1,15 +1,19 @@
+import os
 import requests
 import mysql.connector
 import time
-import os
+from dotenv import load_dotenv
+
+# Cargar variables de entorno desde .env
+load_dotenv()
 
 # Configuración de conexión a la base de datos MySQL
 db_config = {
-    'user': 'root',
-    'password': '1234',
-    'host': 'localhost',
-    'database': 'card_db',
-     'port': 3306
+    'user': os.getenv('DB_USER'),
+    'password': os.getenv('DB_PASSWORD'),
+    'host': os.getenv('DB_HOST'),
+    'database': os.getenv('DB_NAME'),
+    'port': 3306
 }
 
 # Configuración de la API
@@ -20,19 +24,15 @@ URL = "https://api.pokemontcg.io/v2/cards"
 if not os.path.exists('uploads'):
     os.makedirs('uploads')
 
-# Conectar a la base de datos
-conn = mysql.connector.connect(**db_config)
-cursor = conn.cursor()
-
 # Función para descargar la imagen
 def descargar_imagen(url, card_id, image_type):
     try:
         response = requests.get(url)
         if response.status_code == 200:
-            # Guardar la imagen en la carpeta 'uploads'
-            image_path = f'uploads/{card_id}_{image_type}.jpg'  # Cambiar extensión si es necesario
+            image_path = f'uploads/{card_id}_{image_type}.jpg'
             with open(image_path, 'wb') as f:
                 f.write(response.content)
+            print(f"Imagen descargada: {image_path}")
             return image_path
         else:
             print(f"Error al descargar la imagen {url}: {response.status_code}")
@@ -41,121 +41,118 @@ def descargar_imagen(url, card_id, image_type):
         print(f"Excepción al descargar la imagen {url}: {e}")
         return None
 
-# Función para insertar una carta en la base de datos MySQL
-def insertar_carta(carta):
+# Función para insertar una carta en la base de datos
+def insertar_carta(cursor, conn, carta):
     try:
-        # Insertar carta en la tabla 'cards'
+        print(f"Insertando carta: {carta['id']} - {carta['name']}")
         cursor.execute("""
-        INSERT IGNORE INTO cards (id, name, set_name, rarity, hp, retreat_cost)
-        VALUES (%s, %s, %s, %s, %s, %s)
+            INSERT IGNORE INTO cards (id, name, set_name, rarity, hp, retreat_cost)
+            VALUES (%s, %s, %s, %s, %s, %s)
         """, (
-            carta["id"],
-            carta["name"],
-            carta["set"]["name"],
-            carta.get("rarity", ""),
-            carta.get("hp", None),
+            carta["id"], carta["name"], carta["set"]["name"],
+            carta.get("rarity", ""), carta.get("hp", None),
             carta.get("convertedRetreatCost", None)
         ))
 
-        # Insertar los tipos de carta en 'card_types'
+        # Insertar tipos
         for tipo in carta.get("types", []):
             cursor.execute("""
-            INSERT INTO card_types (card_id, type) VALUES (%s, %s)
+                INSERT INTO card_types (card_id, type) VALUES (%s, %s)
             """, (carta["id"], tipo))
 
-        # Insertar ataques en 'attacks'
+        # Insertar ataques
         for ataque in carta.get("attacks", []):
             cursor.execute("""
-            INSERT INTO attacks (card_id, name, converted_cost, damage, text)
-            VALUES (%s, %s, %s, %s, %s)
+                INSERT INTO attacks (card_id, name, converted_cost, damage, text)
+                VALUES (%s, %s, %s, %s, %s)
             """, (
-                carta["id"],
-                ataque["name"],
-                ataque["convertedEnergyCost"],
-                ataque["damage"],
-                ataque.get("text", "")
+                carta["id"], ataque["name"], ataque["convertedEnergyCost"],
+                ataque["damage"], ataque.get("text", "")
             ))
 
-        # Insertar las debilidades en 'weaknesses'
+        # Insertar debilidades
         for debilidad in carta.get("weaknesses", []):
             cursor.execute("""
-            INSERT INTO weaknesses (card_id, type, multiplier) 
-            VALUES (%s, %s, %s)
-            """, (
-                carta["id"],
-                debilidad["type"],
-                debilidad["value"]
-            ))
+                INSERT INTO weaknesses (card_id, type, multiplier)
+                VALUES (%s, %s, %s)
+            """, (carta["id"], debilidad["type"], debilidad["value"]))
 
-        # Insertar las resistencias en 'resistances'
+        # Insertar resistencias
         for resistencia in carta.get("resistances", []):
             cursor.execute("""
-            INSERT INTO resistances (card_id, type, value)
-            VALUES (%s, %s, %s)
-            """, (
-                carta["id"],
-                resistencia["type"],
-                resistencia["value"]
-            ))
+                INSERT INTO resistances (card_id, type, value)
+                VALUES (%s, %s, %s)
+            """, (carta["id"], resistencia["type"], resistencia["value"]))
 
-        # Descargar las imágenes y almacenar la ruta en 'card_images'
+        # Descargar imágenes
         for tipo_imagen, url in carta["images"].items():
             image_path = descargar_imagen(url, carta["id"], tipo_imagen)
             if image_path:
                 cursor.execute("""
-                INSERT INTO card_images (card_id, image_type, url) 
-                VALUES (%s, %s, %s)
+                    INSERT INTO card_images (card_id, image_type, url)
+                    VALUES (%s, %s, %s)
                 """, (carta["id"], tipo_imagen, image_path))
 
-        # Insertar precios en 'prices'
-        if "prices" in carta.get("tcgplayer", {}):
-            precios = carta["tcgplayer"]["prices"].get("holofoil", {})
+        # Insertar precios
+        precios = carta.get("tcgplayer", {}).get("prices", {}).get("holofoil", {})
+        if precios:
             cursor.execute("""
-            INSERT INTO prices (card_id, market_price, updated_at)
-            VALUES (%s, %s, %s)
+                INSERT INTO prices (card_id, market_price, updated_at)
+                VALUES (%s, %s, %s)
             """, (
-                carta["id"],
-                precios.get("market", None),
-                carta["tcgplayer"].get("updatedAt", None)
+                carta["id"], precios.get("market"),
+                carta["tcgplayer"].get("updatedAt")
             ))
 
+        # Confirmar la inserción en la base de datos
         conn.commit()
+        print(f"Carta {carta['id']} insertada correctamente.")
 
     except mysql.connector.Error as e:
         print(f"Error al insertar carta {carta['id']}: {e}")
+        conn.rollback()  # Revertir en caso de error
 
-# Función para obtener cartas paginadas desde la API
+# Función para obtener cartas desde la API y guardarlas en la base de datos
 def obtener_cartas():
     headers = {"X-Api-Key": API_KEY}
-    page = 1  # Comienza desde la primera página
-    page_size = 250  # Tamaño máximo permitido por la API
+    page = 1
+    page_size = 250
 
-    while True:
-        params = {"page": page, "pageSize": page_size}
-        response = requests.get(URL, headers=headers, params=params)
+    try:
+        conn = mysql.connector.connect(**db_config)
+        cursor = conn.cursor(buffered=True)  # Manejo más seguro de resultados
 
-        if response.status_code == 200:
-            data = response.json()["data"]
-            if not data:
-                print("No hay más cartas para procesar.")
+        while True:
+            params = {"page": page, "pageSize": page_size}
+            response = requests.get(URL, headers=headers, params=params)
+
+            if response.status_code == 200:
+                data = response.json()["data"]
+                if not data:
+                    print("No hay más cartas para procesar.")
+                    break
+
+                print(f"Procesando página {page}, {len(data)} cartas encontradas.")
+
+                for carta in data:
+                    insertar_carta(cursor, conn, carta)  # Insertar cada carta
+
+                page += 1
+                time.sleep(1)  # Evitar exceder el límite de peticiones
+
+            else:
+                print(f"Error {response.status_code}: {response.text}")
                 break
 
-            print(f"Procesando página {page}, {len(data)} cartas encontradas.")
+    except mysql.connector.Error as e:
+        print(f"Error de conexión a MySQL: {e}")
 
-            # Insertar cada carta en la base de datos
-            for carta in data:
-                insertar_carta(carta)
+    finally:
+        if conn.is_connected():
+            cursor.close()
+            conn.close()
+            print("Conexión cerrada.")
 
-            page += 1  # Avanzar a la siguiente página
-            time.sleep(1)  # Evitar exceder el límite de peticiones
-
-        else:
-            print(f"Error {response.status_code}: {response.text}")
-            break
-
-# Ejecutar la extracción de cartas
-obtener_cartas()
-
-# Cerrar la conexión a la base de datos
-cursor.close()
-conn.close()
+# Ejecutar el proceso al correr el script
+if __name__ == "__main__":
+    obtener_cartas()
