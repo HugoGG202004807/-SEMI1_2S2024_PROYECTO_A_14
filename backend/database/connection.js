@@ -1,12 +1,12 @@
 import mysql from 'mysql2';
-import { DB_DATABASE, DB_PASSWORD, DB_SERVER, DB_USER } from "../config.js";
+import { DB_DATABASE, DB_PASSWORD, DB_PORT, DB_SERVER, DB_USER } from "../config.js";
 
 export const dbSettings = {
   host: DB_SERVER,
   user: DB_USER,
   password: DB_PASSWORD,
   database: DB_DATABASE,
-  port: 3306,  // Puerto por defecto de MySQL
+  port: DB_PORT,  // Puerto por defecto de MySQL
 };
 
 export const getConnection = async () => {

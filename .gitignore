@@ -1,0 +1,27 @@
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+env
+*.pem
+*.key
+
+# Node.js / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.log
+npm-debug.log*
+
+# Python
+myenv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+cosumoApi/uploads/
+
+# Sistema
+.DS_Store
+Thumbs.db

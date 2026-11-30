@@ -1,19 +1,38 @@
-import requests
-import mysql.connector
-import time
 import os
+import time
+from pathlib import Path
+
+import mysql.connector
+import requests
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).resolve().parent / ".env")
+except ImportError:
+    pass
+
+required_vars = ('DB_USER', 'DB_HOST', 'DB_NAME', 'POKEMONTCG_API_KEY')
+missing_vars = [var for var in required_vars if not os.getenv(var)]
+if os.getenv('DB_PASSWORD') is None:
+    missing_vars.append('DB_PASSWORD')
+
+if missing_vars:
+    raise RuntimeError(
+        f"Faltan variables de entorno en cosumoApi/.env: {', '.join(missing_vars)}. "
+        "Copia cosumoApi/.env.example a cosumoApi/.env y complétalo."
+    )
 
 # Configuración de conexión a la base de datos MySQL
 db_config = {
-    'user': 'root',
-    'password': '1234',
-    'host': 'localhost',
-    'database': 'card_db',
-     'port': 3306
+    'user': os.getenv('DB_USER'),
+    'password': os.getenv('DB_PASSWORD'),
+    'host': os.getenv('DB_HOST'),
+    'database': os.getenv('DB_NAME'),
+    'port': int(os.getenv('DB_PORT', '3306'))
 }
 
 # Configuración de la API
-API_KEY = "27044c4e-0023-4967-bcf5-2c22beb7751b"  # Reemplaza con tu API Key
+API_KEY = os.getenv('POKEMONTCG_API_KEY')
 URL = "https://api.pokemontcg.io/v2/cards"
 
 # Crear carpeta 'uploads' si no existe

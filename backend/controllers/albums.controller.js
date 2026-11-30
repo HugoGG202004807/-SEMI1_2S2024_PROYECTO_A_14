@@ -6,36 +6,17 @@ import { RekognitionClient,DetectLabelsCommand ,DetectTextCommand , IndexFacesCo
 import { S3Client, GetObjectCommand,PutObjectCommand,DeleteObjectCommand} from "@aws-sdk/client-s3";
 import { v4 as uuidv4 } from 'uuid';
 import { TranslateClient, TranslateTextCommand } from "@aws-sdk/client-translate";
-import dotenv from 'dotenv';
 const saltRounds = 10; 
 
-dotenv.config(); 
-import { AWS_ACCESS_KEY_ID, AWS_REGION, AWS_SECRET_ACCESS_KEY, BUCKET_NAME } from "../config.js";
+import { BUCKET_NAME, getAwsClientConfig } from "../config.js";
 
-const rekognitionClient = new RekognitionClient({
-    region: AWS_REGION,
-    credentials: {
-        accessKeyId: AWS_ACCESS_KEY_ID,
-        secretAccessKey: AWS_SECRET_ACCESS_KEY,
-    },
-});
+const awsConfig = getAwsClientConfig();
+const rekognitionClient = new RekognitionClient(awsConfig);
 
 // Configuración de AWS
-const s3Client = new S3Client({
-    region: AWS_REGION,
-    credentials: {
-        accessKeyId: AWS_ACCESS_KEY_ID,
-        secretAccessKey: AWS_SECRET_ACCESS_KEY,
-    },
-});
+const s3Client = new S3Client(awsConfig);
 
-const translateClient = new TranslateClient({
-    region: AWS_REGION,
-    credentials: {
-        accessKeyId: AWS_ACCESS_KEY_ID,
-        secretAccessKey: AWS_SECRET_ACCESS_KEY,
-    },
-});
+const translateClient = new TranslateClient(awsConfig);
 
 export const createAlbum = async (req, res) => {
     const { userId, albumName } = req.body;

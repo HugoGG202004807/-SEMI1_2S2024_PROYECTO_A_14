@@ -114,6 +114,3 @@ CREATE TABLE IF NOT EXISTS deck_cards (
     FOREIGN KEY (deck_id) REFERENCES decks(deck_id) ON DELETE CASCADE,
     FOREIGN KEY (card_id) REFERENCES cards(id) ON DELETE CASCADE
 );
-
-
-27044c4e-0023-4967-bcf5-2c22beb7751b 
